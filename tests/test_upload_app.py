@@ -25,6 +25,31 @@ def create_encrypted_pdf(password: str = "secret") -> bytes:
 
 
 class UploadAppTests(unittest.TestCase):
+    def test_developer_footer_is_rendered_on_every_page(self) -> None:
+        app = AppTest.from_file("../app.py").run()
+        self.assertFalse(app.exception)
+
+        footer_text = "Made by **Deepak Tiwari** ❤️"
+        pages = (
+            "app_pages/dashboard.py",
+            "app_pages/pdf_tools.py",
+            "app_pages/images_to_pdf.py",
+            "app_pages/background_remover.py",
+            "app_pages/upload.py",
+            "app_pages/document_translator.py",
+            "app_pages/history.py",
+            "app_pages/settings.py",
+        )
+
+        for page_path in pages:
+            app.switch_page(page_path).run(timeout=20)
+            self.assertFalse(app.exception)
+            footer_captions = [
+                caption.value
+                for caption in app.bottom.caption
+            ]
+            self.assertEqual(footer_captions.count(footer_text), 1)
+
     def test_upload_select_and_remove_documents(self) -> None:
         app = AppTest.from_file("../app.py").run()
         self.assertFalse(app.exception)

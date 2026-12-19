@@ -134,6 +134,24 @@ class PersistentStorageTests(unittest.TestCase):
         self.assertEqual(rows[0][0].id, failed.id)
         self.assertEqual(rows[0][0].error_message, "Corrupted document")
 
+    def test_recent_and_search_conversions_handle_repeated_document_rows(self) -> None:
+        document = storage.save_uploaded_document(
+            "multi.pdf",
+            b"%PDF-1.7 sample",
+            "valid",
+        )
+        storage.create_conversion(document.id, "PDF", "TXT (.txt)")
+        storage.create_conversion(document.id, "PDF", "DOCX (.docx)")
+
+        recent = storage.recent_conversions(5)
+        rows, total = storage.search_conversions(search="multi")
+
+        self.assertEqual(len(recent), 2)
+        self.assertEqual(total, 2)
+        self.assertEqual(len(rows), 2)
+        self.assertEqual({document.original_filename for _, document in recent}, {"multi.pdf"})
+        self.assertEqual({document.original_filename for _, document in rows}, {"multi.pdf"})
+
     def test_delete_conversion_removes_unreferenced_artifact(self) -> None:
         document = storage.save_uploaded_document(
             "image.png",

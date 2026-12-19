@@ -499,9 +499,7 @@ def recent_conversions(limit: int = 10) -> list[tuple[Conversion, Document]]:
             .limit(max(1, limit))
         ).all()
         result = [(conversion, document) for conversion, document in rows]
-        for conversion, document in result:
-            session.expunge(conversion)
-            session.expunge(document)
+        session.expunge_all()
     return result
 
 
@@ -564,9 +562,8 @@ def search_conversions(
         ).all()
         result: list[tuple[Conversion, Document]] = []
         for conversion, document in rows:
-            session.expunge(conversion)
-            session.expunge(document)
             result.append((conversion, document))
+        session.expunge_all()
     return result, total
 
 

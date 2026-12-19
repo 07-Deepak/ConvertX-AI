@@ -1,7 +1,7 @@
 import streamlit as st
 from convertx.storage.database import initialize_database
 from convertx.logging_setup import configure_logging
-from convertx.ui_components import search_tools
+from convertx.ui_components import render_app_footer, search_tools
 
 
 initialize_database()
@@ -124,3 +124,4 @@ if page_title and page_title != "Dashboard":
     ]
     st.session_state["recent_tools"] = [page_title, *recent][:5]
 page.run()
+render_app_footer()

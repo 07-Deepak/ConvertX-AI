@@ -184,6 +184,14 @@ def tool_header(
         )
 
 
+def render_app_footer() -> None:
+    st.bottom.caption(
+        "Made by **Deepak Tiwari** ❤️",
+        text_alignment="center",
+        width="stretch",
+    )
+
+
 def workflow_steps(current: int = 1) -> None:
     labels = ("Upload", "Configure", "Preview", "Process", "Download")
     columns = st.columns(len(labels))
