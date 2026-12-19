@@ -9,6 +9,20 @@ PROJECT_ROOT = Path(__file__).resolve().parent
 load_dotenv(PROJECT_ROOT / ".env")
 
 
+def _secret(name: str, default: str = "") -> str:
+    value = os.getenv(name)
+    if value:
+        return value
+    try:
+        import streamlit as st
+
+        if name in st.secrets:
+            return str(st.secrets[name]).strip()
+    except Exception:
+        pass
+    return default
+
+
 def _int_setting(name: str, default: int, minimum: int = 1) -> int:
     try:
         value = int(os.getenv(name, str(default)))
@@ -33,8 +47,8 @@ CLAMAV_MANDATORY = os.getenv("CONVERTX_CLAMAV_MANDATORY", "false").strip().lower
     "yes",
     "on",
 }
-GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
-GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite").strip()
+GEMINI_API_KEY = _secret("GEMINI_API_KEY", "")
+GEMINI_MODEL = _secret("GEMINI_MODEL", "gemini-3.5-flash-lite")
 GEMINI_TIMEOUT_SECONDS = _int_setting("GEMINI_TIMEOUT_SECONDS", 60)
 GEMINI_MAX_RETRIES = _int_setting("GEMINI_MAX_RETRIES", 3)
 
