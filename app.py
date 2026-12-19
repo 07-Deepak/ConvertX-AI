@@ -77,6 +77,12 @@ pages = {
             icon=":material/photo_library:",
             help="Combine multiple images into one downloadable PDF.",
         ),
+        st.Page(
+            "app_pages/background_remover.py",
+            title="Background Remover",
+            icon=":material/auto_awesome:",
+            help="Remove backgrounds from images locally with AI.",
+        ),
     ],
     "Document tools": [
         st.Page(

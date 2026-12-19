@@ -36,6 +36,21 @@ statistics, tool search, dashboard upload, popular tools and recently used tools
 Settings persist appearance, output-quality and processing preferences using the
 existing SQLite settings storage.
 
+## AI Background Remover
+
+The **Background Remover** page processes JPG, JPEG, PNG and WEBP images locally
+with the U2Net segmentation model. The `rembg[cpu]` and ONNX Runtime dependencies
+are included in `requirements.txt`.
+
+The U2Net model is downloaded automatically by rembg on the first processing
+run and cached under the local user model cache. Internet access is required for
+this first model download; subsequent processing runs use the cached model. No
+user image is sent to an external AI API.
+
+The tool supports transparent PNG output, solid and custom replacement
+backgrounds, JPG/WEBP export, image previews, batch processing, retrying failed
+images, and ZIP downloads.
+
 ## Images to PDF
 
 The **Images to PDF** page combines multiple JPG, JPEG, PNG, WEBP, BMP or TIFF

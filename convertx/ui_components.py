@@ -103,6 +103,16 @@ TOOLS: tuple[ToolInfo, ...] = (
         ("JPG", "PNG", "WEBP", "BMP", "TIFF", "PDF"),
     ),
     ToolInfo(
+        "background-remover",
+        "Background Remover",
+        "Remove image backgrounds locally with a U2Net AI model.",
+        "Image tools",
+        "app_pages/background_remover.py",
+        ":material/auto_awesome:",
+        ("background", "remove", "transparent", "png", "ai", "person", "product"),
+        ("JPG", "PNG", "WEBP"),
+    ),
+    ToolInfo(
         "document-translator",
         "Document Translator",
         "Translate PDF, Word, PowerPoint, Excel, text or CSV documents with Gemini.",

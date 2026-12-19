@@ -280,6 +280,18 @@ class UploadAppTests(unittest.TestCase):
         self.assertFalse(app.exception)
         self.assertTrue(app.success)
 
+    def test_background_remover_page_renders_without_fake_processing(self) -> None:
+        app = AppTest.from_file("../app.py").run()
+        app.switch_page("app_pages/background_remover.py").run()
+
+        self.assertFalse(app.exception)
+        self.assertEqual(
+            app.selectbox(key="background_remover_model").value,
+            "u2net",
+        )
+        self.assertIn("PNG", app.selectbox(key="background_remover_output_format").options)
+        self.assertFalse(app.download_button)
+
     def test_images_to_pdf_page_renders_and_accepts_multiple_images(self) -> None:
         app = AppTest.from_file("../app.py").run()
         app.switch_page("app_pages/images_to_pdf.py").run()
