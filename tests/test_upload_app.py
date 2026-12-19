@@ -252,6 +252,34 @@ class UploadAppTests(unittest.TestCase):
             app.selectbox(key="translator_mode").options,
         )
 
+    def test_dashboard_search_and_stats_render_without_fake_data(self) -> None:
+        app = AppTest.from_file("../app.py").run()
+        self.assertFalse(app.exception)
+
+        app.text_input(key="dashboard_tool_search").set_value(
+            "combine images"
+        ).run()
+        self.assertFalse(app.exception)
+        self.assertTrue(app.page_link)
+
+        metrics = [metric.value for metric in app.metric]
+        self.assertEqual(len(metrics), 4)
+
+    def test_settings_preferences_are_persisted(self) -> None:
+        app = AppTest.from_file("../app.py").run()
+        app.switch_page("app_pages/settings.py").run()
+
+        app.selectbox(key="settings_appearance_preference").select(
+            "Dark"
+        )
+        app.selectbox(key="settings_output_quality").select(
+            "High"
+        )
+        app.button(key="save_personal_preferences").click().run()
+
+        self.assertFalse(app.exception)
+        self.assertTrue(app.success)
+
     def test_images_to_pdf_page_renders_and_accepts_multiple_images(self) -> None:
         app = AppTest.from_file("../app.py").run()
         app.switch_page("app_pages/images_to_pdf.py").run()

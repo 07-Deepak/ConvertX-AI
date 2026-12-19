@@ -28,6 +28,14 @@ python -m streamlit run app.py
 
 Open the local URL printed by Streamlit, usually `http://localhost:8501`.
 
+## Modern workspace navigation
+
+ConvertX AI uses categorized workspace navigation for PDF tools, image tools,
+document tools and conversion history. The dashboard provides real database-backed
+statistics, tool search, dashboard upload, popular tools and recently used tools.
+Settings persist appearance, output-quality and processing preferences using the
+existing SQLite settings storage.
+
 ## Images to PDF
 
 The **Images to PDF** page combines multiple JPG, JPEG, PNG, WEBP, BMP or TIFF

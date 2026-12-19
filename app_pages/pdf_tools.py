@@ -20,6 +20,7 @@ from convertx.uploads import (
     MAX_SESSION_UPLOAD_BYTES,
     format_file_size,
 )
+from convertx.ui_components import tool_header, workflow_steps
 
 PDF_TOOL_OPTIONS = (
     "Merge PDF files",
@@ -119,8 +120,13 @@ def _file_bytes(uploaded_file: UploadedFile) -> bytes:
     return uploaded_file.getvalue()
 
 
-st.title("PDF tools", icon=":material/picture_as_pdf:")
-st.caption("Merge, split, compress, or rotate PDF documents.")
+tool_header(
+    "PDF tools",
+    "Merge, split, compress, rotate or unlock PDF documents with a simple workflow.",
+    ("PDF",),
+)
+workflow_steps(current=1)
+st.subheader("Choose a tool")
 operation = st.segmented_control(
     "Choose a PDF tool",
     options=PDF_TOOL_OPTIONS,

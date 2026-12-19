@@ -12,6 +12,7 @@ from convertx.security.file_validation import validate_mime_and_signature
 from convertx.services.translation_service import LANGUAGE_NAMES, TranslationError
 from convertx.translator.document_translator import translate_document
 from convertx.uploads import MAX_FILE_SIZE_MB, MAX_SESSION_UPLOAD_BYTES
+from convertx.ui_components import tool_header, workflow_steps
 
 
 TRANSLATOR_EXTENSIONS = (".pdf", ".docx", ".pptx", ".xlsx", ".txt", ".csv")
@@ -30,8 +31,12 @@ BILINGUAL_MODES = (
 )
 
 
-st.title("Document Translator", icon=":material/translate:")
-st.caption("Translate documents professionally with Gemini while preserving document structure.")
+tool_header(
+    "Document Translator",
+    "Translate supported documents while preserving structure and line order.",
+    ("PDF", "DOCX", "PPTX", "XLSX", "TXT", "CSV"),
+)
+workflow_steps(current=1)
 
 if not GEMINI_API_KEY:
     st.warning(

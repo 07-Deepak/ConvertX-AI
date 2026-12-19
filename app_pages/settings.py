@@ -22,11 +22,48 @@ from convertx.jobs.job_manager import (
 st.title("Settings", icon=":material/settings:")
 st.caption("Review the current appearance and upload behavior.")
 
-st.subheader("Appearance")
-st.write(
-    "ConvertX AI supports light and dark appearance. To change it, open the "
-    "Streamlit menu in the top-right corner and choose **Settings → Theme**."
-)
+st.subheader("Personal preferences")
+appearance_default = get_setting("appearance_preference", "System default")
+quality_default = get_setting("default_output_quality", "Balanced")
+processing_default = get_setting("processing_mode", "Validate before processing")
+
+with st.container(border=True):
+    appearance = st.selectbox(
+        "Appearance",
+        options=("System default", "Light", "Dark"),
+        index=("System default", "Light", "Dark").index(appearance_default)
+        if appearance_default in ("System default", "Light", "Dark")
+        else 0,
+        key="settings_appearance_preference",
+    )
+    st.caption(
+        "Light and dark themes are supported. Use the Streamlit menu for the "
+        "immediate appearance toggle; your preference is saved below."
+    )
+    output_quality = st.selectbox(
+        "Default output quality",
+        options=("High", "Balanced", "Small file size"),
+        index=("High", "Balanced", "Small file size").index(quality_default)
+        if quality_default in ("High", "Balanced", "Small file size")
+        else 1,
+        key="settings_output_quality",
+    )
+    processing_mode = st.selectbox(
+        "File processing preference",
+        options=("Validate before processing", "Ask before retry"),
+        index=0 if processing_default == "Validate before processing" else 1,
+        key="settings_processing_mode",
+    )
+    if st.button(
+        "Save preferences",
+        icon=":material/save:",
+        type="primary",
+        key="save_personal_preferences",
+    ):
+        set_setting("appearance_preference", appearance)
+        set_setting("default_output_quality", output_quality)
+        set_setting("processing_mode", processing_mode)
+        st.success("Personal preferences saved.")
 
 st.subheader("Upload limits")
 st.write(f"Maximum file size: **{MAX_FILE_SIZE_MB} MB per file**")

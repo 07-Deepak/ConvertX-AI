@@ -14,6 +14,7 @@ from convertx.converters.image_converter import inspect_image
 from convertx.converters.image_to_pdf import ImageToPDFOptions, convert_images_to_pdf
 from convertx.security.file_validation import validate_mime_and_signature
 from convertx.uploads import MAX_FILE_SIZE_MB, MAX_SESSION_UPLOAD_BYTES
+from convertx.ui_components import tool_header, workflow_steps
 
 
 SUPPORTED_IMAGE_TYPES = ("jpg", "jpeg", "png", "webp", "bmp", "tif", "tiff")
@@ -58,8 +59,13 @@ def safe_pdf_filename(value: str) -> str:
     return f"{stem or 'images_combined'}.pdf"
 
 
-st.title("Images to PDF", icon=":material/photo_library:")
-st.caption("Combine multiple JPG, PNG, WEBP, BMP or TIFF images into one PDF.")
+tool_header(
+    "Images to PDF",
+    "Arrange multiple images and combine them into one downloadable PDF.",
+    ("JPG", "JPEG", "PNG", "WEBP", "BMP", "TIFF"),
+)
+workflow_steps(current=1)
+st.subheader("Upload")
 
 uploaded_files = st.file_uploader(
     "Upload images",

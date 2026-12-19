@@ -7,10 +7,16 @@ from convertx.uploads import (
     ingest_uploaded_files,
     supported_extensions_label,
 )
+from convertx.ui_components import tool_header, workflow_steps
 
 
-st.title("Upload document", icon=":material/upload_file:")
-st.caption("Upload documents and select a target format for each supported file.")
+tool_header(
+    "Document converter",
+    "Upload a supported document, choose a format, preview it and download the result.",
+    ("PDF", "DOCX", "XLSX", "CSV", "PPTX", "TXT", "JSON", "Images"),
+)
+workflow_steps(current=1)
+st.subheader("Upload")
 upload_widget_key = f"document_uploader_{st.session_state['upload_widget_version']}"
 st.file_uploader(
     f"Choose documents (up to {MAX_FILE_SIZE_MB} MB each)",

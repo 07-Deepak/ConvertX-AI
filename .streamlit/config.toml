@@ -2,6 +2,17 @@
 font = "sans-serif"
 baseRadius = "medium"
 showSidebarBorder = true
+showWidgetBorder = true
+paddingTop = "1.5rem"
+paddingBottom = "2rem"
+primaryColor = "#4F46E5"
+redColor = "#DC2626"
+orangeColor = "#D97706"
+yellowColor = "#CA8A04"
+greenColor = "#16A34A"
+blueColor = "#2563EB"
+violetColor = "#7C3AED"
+grayColor = "#64748B"
 
 [theme.light]
 primaryColor = "#4F46E5"
@@ -18,3 +29,15 @@ secondaryBackgroundColor = "#191E2B"
 textColor = "#E8EBF3"
 borderColor = "#30384A"
 linkColor = "#A5B4FC"
+
+[theme.sidebar]
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F7F8FC"
+textColor = "#172033"
+borderColor = "#E3E7EF"
+
+[theme.dark.sidebar]
+backgroundColor = "#10131C"
+secondaryBackgroundColor = "#191E2B"
+textColor = "#E8EBF3"
+borderColor = "#30384A"

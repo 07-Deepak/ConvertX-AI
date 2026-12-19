@@ -1,6 +1,7 @@
 import streamlit as st
 from convertx.storage.database import initialize_database
 from convertx.logging_setup import configure_logging
+from convertx.ui_components import search_tools
 
 
 initialize_database()
@@ -26,10 +27,30 @@ st.session_state.setdefault("powerpoint_batch_report", None)
 st.session_state.setdefault("pdf_tool_results", {})
 st.session_state.setdefault("pdf_tool_input_sizes", {})
 st.session_state.setdefault("pdf_tool_password_previews", {})
+st.session_state.setdefault("recent_tools", [])
 
 with st.sidebar:
     st.markdown("## :material/swap_horiz: ConvertX AI")
-    st.caption("Your workspace for document conversion")
+    st.caption("Document tools, made simple")
+    tool_query = st.text_input(
+        "Search tools",
+        type="search",
+        key="global_tool_search",
+        label_visibility="collapsed",
+        placeholder="Search PDF, Word, images...",
+    )
+    if tool_query.strip():
+        matches = search_tools(tool_query)
+        if matches:
+            for tool in matches[:6]:
+                st.page_link(
+                    tool.page,
+                    label=tool.name,
+                    icon=tool.icon,
+                    help=tool.description,
+                )
+        else:
+            st.caption("No matching tools")
 
 pages = {
     "Workspace": [
@@ -40,29 +61,35 @@ pages = {
             help="See your uploaded files, supported formats, and recent activity.",
             default=True,
         ),
-        st.Page(
-            "app_pages/upload.py",
-            title="Upload document",
-            icon=":material/upload_file:",
-            help="Upload documents, review file details, and choose an output format.",
-        ),
+    ],
+    "PDF tools": [
         st.Page(
             "app_pages/pdf_tools.py",
             title="PDF tools",
             icon=":material/picture_as_pdf:",
-            help="Merge, split, compress, or rotate uploaded PDF files.",
+            help="Merge, split, compress, rotate or unlock PDF documents.",
+        ),
+    ],
+    "Image tools": [
+        st.Page(
+            "app_pages/images_to_pdf.py",
+            title="Images to PDF",
+            icon=":material/photo_library:",
+            help="Combine multiple images into one downloadable PDF.",
+        ),
+    ],
+    "Document tools": [
+        st.Page(
+            "app_pages/upload.py",
+            title="Document converter",
+            icon=":material/upload_file:",
+            help="Upload documents, review file details, and choose an output format.",
         ),
         st.Page(
             "app_pages/document_translator.py",
             title="Document Translator",
             icon=":material/translate:",
             help="Translate PDF, Word, PowerPoint, Excel, text, and CSV documents.",
-        ),
-        st.Page(
-            "app_pages/images_to_pdf.py",
-            title="Images to PDF",
-            icon=":material/photo_library:",
-            help="Combine multiple images into one downloadable PDF.",
         ),
     ],
     "Library": [
@@ -82,4 +109,12 @@ pages = {
 }
 
 page = st.navigation(pages, position="sidebar")
+page_title = getattr(page, "title", "")
+if page_title and page_title != "Dashboard":
+    recent = [
+        title
+        for title in st.session_state["recent_tools"]
+        if title != page_title
+    ]
+    st.session_state["recent_tools"] = [page_title, *recent][:5]
 page.run()
