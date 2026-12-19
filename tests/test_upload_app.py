@@ -252,6 +252,22 @@ class UploadAppTests(unittest.TestCase):
             app.selectbox(key="translator_mode").options,
         )
 
+    def test_images_to_pdf_page_renders_and_accepts_multiple_images(self) -> None:
+        app = AppTest.from_file("../app.py").run()
+        app.switch_page("app_pages/images_to_pdf.py").run()
+
+        self.assertFalse(app.exception)
+        uploader = app.file_uploader(key="images_to_pdf_uploader")
+        uploader.upload("first.png", create_sample_image("PNG", size=(16, 10)))
+        uploader.upload("second.jpg", create_sample_image("JPEG", size=(10, 16))).run()
+
+        self.assertFalse(app.exception)
+        self.assertEqual(len(app.session_state["images_to_pdf_items"]), 2)
+        self.assertEqual(
+            app.selectbox(key="images_pdf_page_size").value,
+            "A4",
+        )
+
     def test_pdf_tools_merge_uploaded_pdfs_and_offer_download(self) -> None:
         app = AppTest.from_file("../app.py").run()
         app.switch_page("app_pages/pdf_tools.py").run()

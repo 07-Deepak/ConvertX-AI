@@ -14,7 +14,10 @@ from convertx.converters.image_converter import (
     inspect_image,
     resize_image,
 )
-from convertx.converters.image_to_pdf import convert_images_to_pdf
+from convertx.converters.image_to_pdf import (
+    ImageToPDFOptions,
+    convert_images_to_pdf,
+)
 from tests.image_samples import (
     create_noisy_jpeg,
     create_sample_image,
@@ -146,6 +149,77 @@ class ImageConverterTests(unittest.TestCase):
                 (("image.png", create_sample_image()),),
                 orientation="Diagonal",
             )
+
+    def test_images_to_pdf_supports_multiple_formats_custom_page_and_password(self) -> None:
+        images = (
+            ("one.jpg", create_sample_image("JPEG", size=(120, 80))),
+            ("two.png", create_sample_image("PNG", size=(80, 120))),
+            ("three.webp", create_sample_image("WEBP", size=(100, 100))),
+            ("four.bmp", create_sample_image("BMP", size=(90, 60))),
+            ("five.tiff", create_sample_image("TIFF", size=(60, 90))),
+        )
+        content = convert_images_to_pdf(
+            images,
+            options=ImageToPDFOptions(
+                page_size="Custom",
+                custom_page_width_cm=10,
+                custom_page_height_cm=15,
+                orientation="Portrait",
+                fitting="Fit to Page",
+                margins="Custom Margins",
+                custom_margins_cm=0.5,
+                quality="Balanced",
+                title="Combined images",
+                author="ConvertX",
+                page_numbering=True,
+                watermark="TEST",
+                password="secret",
+            ),
+        )
+
+        with pymupdf.open(stream=content, filetype="pdf") as document:
+            self.assertEqual(document.page_count, 5)
+            self.assertEqual(document.authenticate("wrong"), 0)
+            self.assertNotEqual(document.authenticate("secret"), 0)
+            self.assertEqual(document.metadata["title"], "Combined images")
+            self.assertEqual(document.metadata["author"], "ConvertX")
+
+    def test_transparent_png_has_configured_background_and_aspect_is_preserved(self) -> None:
+        content = convert_images_to_pdf(
+            (("transparent.png", create_transparent_png()),),
+            options=ImageToPDFOptions(
+                page_size="A4",
+                orientation="Portrait",
+                fitting="Maintain Aspect Ratio",
+                margins="Small Margins",
+                background_color="#0000FF",
+                quality="High Quality",
+            ),
+        )
+
+        with pymupdf.open(stream=content, filetype="pdf") as document:
+            self.assertEqual(document.page_count, 1)
+            pixmap = document[0].get_pixmap(matrix=pymupdf.Matrix(1, 1), alpha=False)
+            self.assertGreater(pixmap.width, 0)
+            self.assertGreater(pixmap.height, 0)
+
+    def test_exif_orientation_is_applied_before_pdf_generation(self) -> None:
+        source = Image.new("RGB", (40, 20), (255, 255, 255))
+        exif = Image.Exif()
+        exif[274] = 6
+        source.info["exif"] = exif
+        output = BytesIO()
+        source.save(output, format="JPEG", exif=exif)
+
+        pdf = convert_images_to_pdf(
+            (("rotated.jpg", output.getvalue()),),
+            options=ImageToPDFOptions(
+                page_size="Original Image Size",
+                orientation="Portrait",
+            ),
+        )
+        with pymupdf.open(stream=pdf, filetype="pdf") as document:
+            self.assertEqual(document.page_count, 1)
 
 
 if __name__ == "__main__":

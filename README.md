@@ -28,6 +28,15 @@ python -m streamlit run app.py
 
 Open the local URL printed by Streamlit, usually `http://localhost:8501`.
 
+## Images to PDF
+
+The **Images to PDF** page combines multiple JPG, JPEG, PNG, WEBP, BMP or TIFF
+images into one PDF. Uploaded images can be reordered with Move Up/Move Down
+controls, removed individually or cleared together. Page size, orientation,
+fitting, margins, background, quality, filename, metadata, page numbers,
+watermark and password protection are configurable. Transparent PNG and TIFF
+images are supported, and Pillow applies EXIF orientation before rendering.
+
 ## Gemini document translation
 
 The **Document Translator** page uses Gemini for real document translation.

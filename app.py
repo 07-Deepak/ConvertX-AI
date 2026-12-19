@@ -58,6 +58,12 @@ pages = {
             icon=":material/translate:",
             help="Translate PDF, Word, PowerPoint, Excel, text, and CSV documents.",
         ),
+        st.Page(
+            "app_pages/images_to_pdf.py",
+            title="Images to PDF",
+            icon=":material/photo_library:",
+            help="Combine multiple images into one downloadable PDF.",
+        ),
     ],
     "Library": [
         st.Page(
