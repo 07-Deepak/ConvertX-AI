@@ -7,8 +7,8 @@ __pycache__/
 __pycache__/
 *.py[cod]
 .venv/
-.env
-convertx.db
-convertx.db-*
-storage/
-logs/
+/.env
+/convertx.db
+/convertx.db-*
+/storage/
+/logs/
